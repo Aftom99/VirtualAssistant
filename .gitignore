@@ -1,7 +1,9 @@
+
 # Python
 __pycache__/
 *.py[cod]
 *.pyd
+*.so
 
 # Virtual environments
 .venv/
@@ -12,7 +14,7 @@ env/
 .vscode/
 .idea/
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -20,15 +22,30 @@ desktop.ini
 # Logs
 *.log
 
-# SQLite databases
+# SQLite databases (local application data)
 *.db
 *.sqlite
 *.sqlite3
+
+# User data — recipe photos
+data/recipes/
 
 # Temporary files
 *.tmp
 *.bak
 *.swp
+*~
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
 
 # Environment variables / secrets
 .env
