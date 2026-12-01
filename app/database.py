@@ -9,6 +9,7 @@ def get_connection():
 def initialize_database():
     initialize_future_features_table()
     initialize_warranties_table()
+    initialize_recipes_table()
 
 # Warranties
 def initialize_warranties_table():
@@ -168,4 +169,140 @@ def delete_future_feature(feature_id):
         connection.execute(
             "DELETE FROM future_features WHERE id = ?",
             (feature_id,),
+        )
+
+# Recipes
+
+def initialize_recipes_table():
+    with get_connection() as connection:
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS recipes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                category TEXT NOT NULL,
+                ingredients TEXT NOT NULL,
+                preparation TEXT NOT NULL,
+                prep_time_minutes INTEGER,
+                servings INTEGER,
+                notes TEXT
+            )
+        """)
+
+
+def add_recipe(
+    name,
+    category,
+    ingredients,
+    preparation,
+    prep_time_minutes=None,
+    servings=None,
+    notes="",
+):
+    with get_connection() as connection:
+        connection.execute(
+            """
+            INSERT INTO recipes (
+                name,
+                category,
+                ingredients,
+                preparation,
+                prep_time_minutes,
+                servings,
+                notes
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                name,
+                category,
+                ingredients,
+                preparation,
+                prep_time_minutes,
+                servings,
+                notes,
+            ),
+        )
+
+
+def get_recipes():
+    with get_connection() as connection:
+        return connection.execute(
+            """
+            SELECT
+                id,
+                name,
+                category,
+                ingredients,
+                preparation,
+                prep_time_minutes,
+                servings,
+                notes
+            FROM recipes
+            ORDER BY name COLLATE NOCASE ASC
+            """
+        ).fetchall()
+
+
+def get_recipe(recipe_id):
+    with get_connection() as connection:
+        return connection.execute(
+            """
+            SELECT
+                id,
+                name,
+                category,
+                ingredients,
+                preparation,
+                prep_time_minutes,
+                servings,
+                notes
+            FROM recipes
+            WHERE id = ?
+            """,
+            (recipe_id,),
+        ).fetchone()
+
+
+def update_recipe(
+    recipe_id,
+    name,
+    category,
+    ingredients,
+    preparation,
+    prep_time_minutes=None,
+    servings=None,
+    notes="",
+):
+    with get_connection() as connection:
+        connection.execute(
+            """
+            UPDATE recipes
+            SET
+                name = ?,
+                category = ?,
+                ingredients = ?,
+                preparation = ?,
+                prep_time_minutes = ?,
+                servings = ?,
+                notes = ?
+            WHERE id = ?
+            """,
+            (
+                name,
+                category,
+                ingredients,
+                preparation,
+                prep_time_minutes,
+                servings,
+                notes,
+                recipe_id,
+            ),
+        )
+
+
+def delete_recipe(recipe_id):
+    with get_connection() as connection:
+        connection.execute(
+            "DELETE FROM recipes WHERE id = ?",
+            (recipe_id,),
         )
