@@ -173,6 +173,7 @@ def delete_future_feature(feature_id):
 
 # Recipes
 
+
 def initialize_recipes_table():
     with get_connection() as connection:
         connection.execute("""
@@ -184,9 +185,27 @@ def initialize_recipes_table():
                 preparation TEXT NOT NULL,
                 prep_time_minutes INTEGER,
                 servings INTEGER,
-                notes TEXT
+                notes TEXT,
+                photo_path TEXT
             )
         """)
+
+        # Migração para bases de dados que já possuem a tabela recipes.
+        columns = connection.execute(
+            "PRAGMA table_info(recipes)"
+        ).fetchall()
+
+        column_names = [
+            column[1]
+            for column in columns
+        ]
+
+        if "photo_path" not in column_names:
+            connection.execute("""
+                ALTER TABLE recipes
+                ADD COLUMN photo_path TEXT
+            """)
+
 
 
 def add_recipe(
@@ -197,6 +216,7 @@ def add_recipe(
     prep_time_minutes=None,
     servings=None,
     notes="",
+    photo_path=None,
 ):
     with get_connection() as connection:
         connection.execute(
@@ -208,9 +228,10 @@ def add_recipe(
                 preparation,
                 prep_time_minutes,
                 servings,
-                notes
+                notes,
+                photo_path
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 name,
@@ -220,8 +241,10 @@ def add_recipe(
                 prep_time_minutes,
                 servings,
                 notes,
+                photo_path,
             ),
         )
+
 
 
 def get_recipes():
@@ -236,11 +259,13 @@ def get_recipes():
                 preparation,
                 prep_time_minutes,
                 servings,
-                notes
+                notes,
+                photo_path
             FROM recipes
             ORDER BY name COLLATE NOCASE ASC
             """
         ).fetchall()
+
 
 
 def get_recipe(recipe_id):
@@ -255,12 +280,14 @@ def get_recipe(recipe_id):
                 preparation,
                 prep_time_minutes,
                 servings,
-                notes
+                notes,
+                photo_path
             FROM recipes
             WHERE id = ?
             """,
             (recipe_id,),
         ).fetchone()
+
 
 
 def update_recipe(
@@ -272,6 +299,7 @@ def update_recipe(
     prep_time_minutes=None,
     servings=None,
     notes="",
+    photo_path=None,
 ):
     with get_connection() as connection:
         connection.execute(
@@ -284,7 +312,8 @@ def update_recipe(
                 preparation = ?,
                 prep_time_minutes = ?,
                 servings = ?,
-                notes = ?
+                notes = ?,
+                photo_path = ?
             WHERE id = ?
             """,
             (
@@ -295,6 +324,7 @@ def update_recipe(
                 prep_time_minutes,
                 servings,
                 notes,
+                photo_path,
                 recipe_id,
             ),
         )

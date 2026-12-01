@@ -155,6 +155,7 @@ class RecipeDialog(QDialog):
             prep_time_minutes,
             servings,
             notes,
+            photo_path,
         ) = recipe
 
         self.name_input.setText(name)
@@ -243,6 +244,7 @@ class RecipeDetailsDialog(QDialog):
             prep_time_minutes,
             servings,
             notes,
+            photo_path,
         ) = recipe
 
         title = QLabel(name)
@@ -432,6 +434,7 @@ class RecipesPage(QWidget):
                 prep_time_minutes,
                 servings,
                 notes,
+                photo_path,
             ) = recipe
 
             self.recipe_table.setItem(

@@ -56,6 +56,7 @@ class TestRecipesDatabase(unittest.TestCase):
             "prep_time_minutes",
             "servings",
             "notes",
+            "photo_path",
         ]
 
         for column in expected_columns:
@@ -111,6 +112,91 @@ class TestRecipesDatabase(unittest.TestCase):
         self.assertEqual(recipe[0], recipe_id)
         self.assertEqual(recipe[1], "Bolo de Chocolate")
         self.assertEqual(recipe[2], "Sobremesa")
+
+
+    def test_add_recipe_with_photo_path(self):
+        photo_path = "data/recipes/1.jpg"
+
+        database.add_recipe(
+            name="Panquecas",
+            category="Pequeno-almoço",
+            ingredients="Ovos, leite e farinha",
+            preparation="Misturar e cozinhar.",
+            photo_path=photo_path,
+        )
+
+        recipe = database.get_recipes()[0]
+
+        self.assertEqual(recipe[8], photo_path)
+
+
+    def test_update_recipe_photo_path(self):
+        database.add_recipe(
+            name="Panquecas",
+            category="Pequeno-almoço",
+            ingredients="Ingredientes",
+            preparation="Preparação",
+            photo_path="data/recipes/old.jpg",
+        )
+
+        recipe_id = database.get_recipes()[0][0]
+
+        database.update_recipe(
+            recipe_id=recipe_id,
+            name="Panquecas",
+            category="Pequeno-almoço",
+            ingredients="Ingredientes",
+            preparation="Preparação",
+            photo_path="data/recipes/new.jpg",
+        )
+
+        recipe = database.get_recipe(recipe_id)
+
+        self.assertEqual(recipe[8], "data/recipes/new.jpg")
+
+
+
+    def test_migration_adds_photo_path_to_existing_table(self):
+        with database.get_connection() as connection:
+            connection.execute("DROP TABLE recipes")
+
+            connection.execute("""
+                CREATE TABLE recipes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name TEXT NOT NULL,
+                    category TEXT NOT NULL,
+                    ingredients TEXT NOT NULL,
+                    preparation TEXT NOT NULL,
+                    prep_time_minutes INTEGER,
+                    servings INTEGER,
+                    notes TEXT
+                )
+            """)
+
+            connection.execute("""
+                INSERT INTO recipes (
+                    name,
+                    category,
+                    ingredients,
+                    preparation,
+                    notes
+                )
+                VALUES (
+                    'Receita antiga',
+                    'Outros',
+                    'Ingredientes',
+                    'Preparação',
+                    ''
+                )
+            """)
+
+        database.initialize_recipes_table()
+
+        recipe = database.get_recipes()[0]
+
+        self.assertEqual(recipe[1], "Receita antiga")
+        self.assertIsNone(recipe[8])
+
 
     def test_get_recipes_orders_by_name(self):
         database.add_recipe(
