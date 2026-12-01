@@ -1,3 +1,4 @@
+
 from PySide6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -11,6 +12,7 @@ from PySide6.QtWidgets import (
 from modules.calendar.page import CalendarPage
 from modules.warranties.page import WarrantiesPage
 from modules.future_features.page import FutureFeaturesPage
+from modules.recipes.page import RecipesPage
 
 
 class MainWindow(QMainWindow):
@@ -42,17 +44,22 @@ class MainWindow(QMainWindow):
         self.home_page = self.create_home_page()
         self.calendar_page = CalendarPage()
         self.warranties_page = WarrantiesPage()
+        self.recipes_page = RecipesPage()
         self.future_features_page = FutureFeaturesPage()
 
         self.pages.addWidget(self.home_page)
         self.pages.addWidget(self.calendar_page)
         self.pages.addWidget(self.warranties_page)
+        self.pages.addWidget(self.recipes_page)
         self.pages.addWidget(self.future_features_page)
 
         home_button = QPushButton("Início")
         calendar_button = QPushButton("Calendário")
         warranties_button = QPushButton("Garantias")
-        future_features_button = QPushButton("Funcionalidades futuras")
+        recipes_button = QPushButton("Receitas")
+        future_features_button = QPushButton(
+            "Funcionalidades futuras"
+        )
 
         home_button.clicked.connect(
             lambda: self.pages.setCurrentIndex(0)
@@ -66,13 +73,18 @@ class MainWindow(QMainWindow):
             lambda: self.pages.setCurrentIndex(2)
         )
 
-        future_features_button.clicked.connect(
+        recipes_button.clicked.connect(
             lambda: self.pages.setCurrentIndex(3)
+        )
+
+        future_features_button.clicked.connect(
+            lambda: self.pages.setCurrentIndex(4)
         )
 
         sidebar_layout.addWidget(home_button)
         sidebar_layout.addWidget(calendar_button)
         sidebar_layout.addWidget(warranties_button)
+        sidebar_layout.addWidget(recipes_button)
         sidebar_layout.addWidget(future_features_button)
 
         sidebar_layout.addStretch()
