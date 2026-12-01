@@ -1,21 +1,48 @@
-# Bugs, riscos e observações da auditoria
+# Bugs, riscos e observações
 
-> Os pontos abaixo são riscos/questões identificados por inspeção do código; não foram todos reproduzidos em execução.
+> Lista de problemas conhecidos e riscos técnicos. Os itens devem ser confirmados antes de serem classificados como bugs reproduzidos.
 
-## Prioridade alta / fundação
-- **Ausência de testes automatizados**: não existe pasta de testes no ZIP. As regras de cálculo de garantia são candidatas a testes unitários.
-- **Ambiente/runtime não validado**: PySide6 não está instalado neste ambiente de auditoria; apenas foi feita validação de sintaxe.
-- **Dependências não documentadas**: não foi encontrado requirements.txt nem documentação de instalação.
-- **ZIP pesado e pouco portátil**: inclui `.venv`, `__pycache__`, bytecode e DB; partilhas futuras devem excluir ambiente e caches.
+## Bugs confirmados
 
-## Melhorias técnicas
-- `app/database.py` mistura operações de vários módulos num único ficheiro. Ainda é aceitável para a dimensão atual, mas pode crescer demasiado.
-- Operações de edição de Garantias executam três updates separados. Cada operação é transacional por contexto, mas uma falha intermédia pode deixar uma edição parcialmente aplicada; idealmente atualizar os três campos numa única operação.
-- `update_warranty_field` usa SQL dinâmico para o nome da coluna, mas protege-o com uma whitelist, o que reduz o risco.
-- `MainWindow` usa índices fixos no `QStackedWidget`; uma futura expansão pode tornar a navegação difícil de manter.
-- O cálculo/formatamento de datas deve ser coberto por testes, especialmente anos bissextos, expiração hoje, expiração passada e períodos próximos de 6/12 meses.
-- A cor de expiração não comunica estado por texto/legenda; pode ser útil complementar a cor para acessibilidade.
+Neste momento, não existem bugs confirmados registados neste documento.
 
-## Não classificados como bugs
-- Calendário é atualmente uma página placeholder, não uma implementação incompleta que esteja necessariamente avariada.
-- A base de dados contém dados reais de teste/uso; não alterar nem apagar durante a auditoria.
+## Riscos e melhorias técnicas
+
+### Base de dados
+- `app/database.py` centraliza operações de vários módulos e poderá crescer demasiado.
+- À medida que o projeto crescer, poderá ser útil separar operações por módulo, mantendo a mudança incremental.
+- As migrações de esquema devem continuar a ser testadas para garantir compatibilidade com bases de dados existentes.
+
+### Interface
+- A navegação da janela principal utiliza uma estrutura simples que poderá tornar-se mais difícil de manter com muitos módulos.
+- É importante manter consistência na validação, mensagens de erro e apresentação visual entre páginas.
+
+### Fotografias das receitas
+- As fotografias são armazenadas localmente.
+- É importante garantir que operações de edição, cancelamento e eliminação mantêm a base de dados e os ficheiros sincronizados.
+- A gestão de caminhos deverá ser revista caso a aplicação venha a ser distribuída ou instalada noutra localização.
+
+### Calendário
+- O módulo continua a ser um placeholder.
+- Ainda não existem funcionalidades de calendário consideradas bugs, uma vez que a implementação não foi iniciada.
+
+## Testes
+
+Último estado confirmado:
+
+- 32 testes automatizados.
+- Todos aprovados na última execução.
+
+Os testes devem continuar a ser executados após alterações a módulos existentes ou à base de dados.
+
+## Registo de novos bugs
+
+Quando for identificado um bug:
+
+1. Registar o comportamento esperado.
+2. Registar o comportamento observado.
+3. Indicar passos para reproduzir.
+4. Identificar o módulo e ficheiros envolvidos.
+5. Corrigir.
+6. Adicionar teste quando possível.
+7. Confirmar a resolução.

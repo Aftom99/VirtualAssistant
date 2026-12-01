@@ -1,70 +1,69 @@
 # Assistente Virtual — Estado Atual
 
-> Auditoria baseada no ZIP disponibilizado em 01/12/2026. Não representa necessariamente alterações posteriores no computador local.
+> Estado atualizado após o milestone de integração de fotografias no módulo Receitas. A informação reflete as funcionalidades implementadas e validadas durante o desenvolvimento.
 
 ## Visão geral
 
-Aplicação desktop pessoal em Python, com interface PySide6 e base de dados SQLite. A estrutura é modular, mas ainda pequena e com lógica de interface e acesso à base de dados relativamente acopladas.
+Aplicação desktop pessoal desenvolvida em Python, com interface PySide6 e base de dados SQLite. O projeto utiliza uma arquitetura modular, com funcionalidades organizadas por módulos.
 
-## Estrutura observada
+## Módulos
 
-```text
-VirtualAssistant/
-├── main.py
-├── assistant.db
-├── app/
-│   └── database.py
-├── modules/
-│   ├── calendar/
-│   │   └── page.py
-│   ├── future_features/
-│   │   └── page.py
-│   └── warranties/
-│       └── page.py
-└── ui/
-    └── main_window.py
-```
-
-## Funcionalidades
-
-### Garantias — Implementada (base funcional, não testada nesta auditoria)
-- Criar registos de produtos, data de compra e duração da garantia.
-- Listar registos numa tabela.
+### Garantias — Implementado
+- Criar, consultar, editar e eliminar garantias.
+- Registar produto, data de compra e duração da garantia.
 - Calcular data de expiração e tempo restante.
-- Ordenação por colunas, incluindo valores de ordenação personalizados.
-- Editar e eliminar registos.
-- Cor visual para indicar proximidade da expiração.
+- Ordenação na tabela.
+- Indicadores visuais de proximidade da expiração.
+- Testes automatizados para lógica de datas e operações de base de dados.
 
-### Funcionalidades futuras — Implementada como lista de ideias
-- Adicionar, editar e apagar ideias.
-- Associar ideia a uma página (Global, Início, Calendário, Garantias).
+### Funcionalidades futuras — Implementado
+- Adicionar ideias.
+- Editar e eliminar ideias.
+- Associar ideias a páginas da aplicação.
 - Persistência em SQLite.
 
 ### Calendário — Placeholder
-- Página visual básica.
-- Ainda não existem eventos, persistência, navegação temporal ou lembretes.
+- Página base implementada.
+- Ainda sem eventos persistentes, CRUD, navegação temporal ou lembretes.
 
-### Janela principal — Base implementada
-- Navegação lateral e QStackedWidget.
-- Páginas Início, Calendário, Garantias e Funcionalidades futuras.
-- Página inicial é essencialmente informativa.
+### Receitas — MVP implementado
+- Criar receitas.
+- Listar receitas.
+- Consultar detalhes.
+- Editar receitas.
+- Eliminar receitas.
+- Campos: nome, categoria, ingredientes, preparação, tempo de preparação, doses, notas e fotografia.
+- Armazenamento de fotografias local.
+- Redimensionamento de imagens grandes.
+- Suporte para JPG, JPEG, PNG e WEBP.
+- Substituição e remoção de fotografias.
+- Limpeza de fotografias quando são removidas receitas ou imagens.
 
 ## Base de dados
 
-SQLite, com tabelas `warranties` e `future_features`.
+SQLite.
 
-A base de dados do ZIP contém:
-- 3 registos de garantias.
-- 7 ideias de funcionalidades futuras.
+Tabelas e funcionalidades incluem:
+- Garantias.
+- Funcionalidades futuras.
+- Receitas.
 
-`initialize_database()` cria as tabelas necessárias e inclui uma migração simples para adicionar `target_page` à tabela `future_features` quando essa coluna não existe.
+O sistema inclui inicialização da base de dados e migrações para suportar alterações ao esquema, incluindo campos adicionais para receitas.
 
-## Verificações efetuadas
-- Todos os ficheiros Python analisados passaram a validação de sintaxe AST.
-- Não foram encontrados ficheiros de requirements, pyproject, README ou testes no ZIP (fora dos artefactos da virtualenv).
-- Não foi possível executar testes de interface/runtime neste ambiente porque PySide6 não está instalado.
-- O ZIP inclui virtualenv, caches e bytecode, aumentando muito o tamanho (aprox. 241 MB comprimido).
+## Testes automatizados
 
-## Estado geral
+Última execução confirmada:
 
-**Protótipo funcional em fase inicial**, com dois módulos CRUD (Garantias e Ideias) e um módulo Calendário ainda por implementar. A prioridade deve ser melhorar a fiabilidade e organização da base existente antes de expandir significativamente.
+**32 testes — todos aprovados**
+
+Distribuição:
+- Garantias: 8 testes.
+- Base de dados geral: 6 testes.
+- Fotografias das receitas: 8 testes.
+- Base de dados das receitas: 10 testes.
+
+## Estado atual
+
+A aplicação encontra-se em desenvolvimento incremental. Os módulos Garantias e Funcionalidades futuras estão implementados, o módulo Receitas possui um MVP funcional e o Calendário continua por desenvolver.
+
+A prioridade é continuar a melhorar a fiabilidade, testar as funcionalidades existentes e desenvolver novos módulos de forma organizada, sem refatorações desnecessárias.

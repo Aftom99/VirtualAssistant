@@ -1,40 +1,74 @@
-# Roadmap inicial
+# Roadmap — Assistente Virtual
 
-Prioridades propostas após auditoria do ZIP. Rever com o utilizador antes de assumir como plano definitivo.
-
+> Roadmap de desenvolvimento incremental. As prioridades podem ser ajustadas conforme dependências, estabilidade e necessidades do projeto.
 
 ## P0 — Fundação e fiabilidade
-- [ ] Confirmar estado do Git, branch e commits atuais.
-- [ ] Criar `.gitignore` adequado (venv, caches, DB local conforme decisão, logs, builds).
-- [ ] Criar `requirements.txt` com dependências reais (mínimo PySide6; confirmar versão Python e ambiente).
-- [ ] Criar README com setup, execução e backup da base de dados.
-- [ ] Criar cópia de segurança da DB e definir estratégia simples de backup.
-- [ ] Adicionar testes para funções puras do módulo Garantias (datas e tempo restante).
-- [ ] Corrigir/validar comportamento de ordenação e cores com casos limite.
 
-## P1 — Melhorar módulo Garantias
-- [ ] Avaliar pesquisa/filtros.
-- [ ] Avaliar informação adicional do produto e loja.
-- [ ] Avaliar anexos de recibos/faturas (definir armazenamento antes de implementar).
-- [ ] Rever validação de datas e duração (0 anos permitido? definir regra).
-- [ ] Melhorar feedback de erro em operações SQLite.
+- [x] Configurar Git e manter o projeto versionado.
+- [x] Criar README inicial.
+- [x] Criar testes automatizados para Garantias.
+- [x] Criar testes para operações de base de dados.
+- [x] Implementar testes para Receitas.
+- [x] Implementar testes para armazenamento de fotografias.
+- [x] Validar integração das fotografias na interface.
+- [ ] Rever `.gitignore` e garantir que ambientes virtuais, caches e dados locais não são incluídos indevidamente.
+- [ ] Confirmar e documentar dependências e ambiente de execução.
+- [ ] Definir estratégia de backup da base de dados.
+- [ ] Melhorar documentação de instalação e utilização.
+
+## P1 — Melhorias dos módulos existentes
+
+### Garantias
+- [ ] Pesquisa e filtros.
+- [ ] Informação adicional do produto e loja.
+- [ ] Anexos de recibos/faturas.
+- [ ] Rever validações e casos limite.
+- [ ] Melhorar feedback de erros.
+
+### Receitas
+- [ ] Pesquisa de receitas.
+- [ ] Filtros por categoria.
+- [ ] Favoritos.
+- [ ] Melhorar apresentação e navegação da coleção.
+- [ ] Avaliar futuras funcionalidades sem comprometer o MVP atual.
 
 ## P2 — Calendário
-- [ ] Definir modelo de evento (título, descrição, início/fim, categoria, recorrência, lembrete, estado).
-- [ ] Implementar persistência e CRUD.
-- [ ] Criar visualização inicial e navegação entre períodos.
-- [ ] Integrar notificações apenas após definir o modelo e serviço de lembretes.
 
-## P3 — Plataforma de módulos e experiência geral
-- [ ] Melhorar página Início com resumo/atalhos.
-- [ ] Rever navegação para evitar índices fixos à medida que o número de módulos aumenta.
-- [ ] Definir sistema de notificações global.
-- [ ] Estabelecer convenções de UI, estilo e validação.
+- [ ] Definir modelo de evento.
+- [ ] Criar tabela SQLite e operações de base de dados.
+- [ ] Implementar criação, edição, consulta e eliminação de eventos.
+- [ ] Criar visualização mensal.
+- [ ] Navegação entre meses.
+- [ ] Definir categorias de eventos.
+- [ ] Implementar lembretes após estabilizar o modelo de eventos.
+
+## P3 — Experiência geral e arquitetura
+
+- [ ] Melhorar página inicial com resumo e atalhos.
+- [ ] Rever navegação para evitar dependência de índices fixos.
+- [ ] Definir sistema global de notificações.
+- [ ] Uniformizar estilos, validações e feedback da interface.
+- [ ] Separar lógica de negócio das páginas quando o crescimento dos módulos justificar.
 
 ## P4 — Funcionalidades futuras
+
 - [ ] Lista de compras.
-- [ ] Aplicação móvel / sincronização.
+- [ ] Planeamento semanal de refeições.
+- [ ] Aplicação móvel.
+- [ ] Sincronização.
 - [ ] Múltiplas pessoas e contas.
 - [ ] Assistente AI.
 
-Estas ideias têm dependências importantes; por exemplo, sincronização e multiutilizador exigirão decisões sobre arquitetura, segurança e armazenamento. Não devem ser iniciadas antes de estabilizar a fundação.
+Estas funcionalidades dependem de decisões futuras sobre arquitetura, segurança, armazenamento e sincronização. Não devem ser iniciadas antes de existir uma base suficientemente estável.
+
+## Processo de desenvolvimento
+
+Para cada funcionalidade:
+
+1. Rever código e arquitetura existentes.
+2. Definir o objetivo e o âmbito.
+3. Implementar de forma incremental.
+4. Criar ou atualizar testes.
+5. Validar manualmente a interface quando aplicável.
+6. Atualizar documentação.
+7. Criar commit quando o milestone estiver concluído.
